@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Notes Hub</title>
+    <!-- Google Fonts: Outfit and Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar or Header Banner -->
+        <header class="app-header">
+            <div class="header-branding">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-database animate-pulse-glow"></i>
+                </div>
+                <div class="branding-text">
+                    <h1 id="app-title">BigQuery Releases</h1>
+                    <p class="subtitle">Track updates, filter categories, and share insights instantly</p>
+                </div>
+            </div>
+            
+            <div class="header-controls">
+                <div class="search-wrapper">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search updates..." aria-label="Search release notes">
+                </div>
+                
+                <button id="refresh-btn" class="btn btn-primary" aria-label="Refresh release notes">
+                    <i class="fa-solid fa-rotate-right" id="refresh-icon"></i>
+                    <span>Refresh</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Category Filter bar -->
+        <section class="filters-bar" aria-label="Filter categories">
+            <span class="filter-label">Filter:</span>
+            <div class="filter-tags" id="category-filters">
+                <button class="filter-tag active" data-category="all">All Updates</button>
+                <button class="filter-tag" data-category="Feature"><span class="dot feature"></span>Features</button>
+                <button class="filter-tag" data-category="Change"><span class="dot change"></span>Changes</button>
+                <button class="filter-tag" data-category="Breaking"><span class="dot breaking"></span>Breaking</button>
+                <button class="filter-tag" data-category="Issue"><span class="dot issue"></span>Issues</button>
+                <button class="filter-tag" data-category="Announcement"><span class="dot announcement"></span>Announcements</button>
+            </div>
+        </section>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Loading State -->
+            <div id="loading-state" class="loading-container hidden">
+                <div class="spinner-glow"></div>
+                <p>Fetching latest release notes from Google Cloud...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="error-state" class="error-container hidden">
+                <div class="error-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h3>Failed to load release notes</h3>
+                <p id="error-message">Something went wrong while fetching the data feed.</p>
+                <button id="retry-btn" class="btn btn-secondary">Try Again</button>
+            </div>
+
+            <!-- Feed Timeline -->
+            <div id="notes-timeline" class="notes-timeline">
+                <!-- Dynamically populated via JS -->
+            </div>
+            
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-container hidden">
+                <i class="fa-regular fa-folder-open empty-icon"></i>
+                <h3>No updates found</h3>
+                <p>Try refining your search query or choosing another category.</p>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>BigQuery Release Notes Hub &copy; 2026. Data fetched from official GCP feed.</p>
+        </footer>
+    </div>
+
+    <!-- Twitter/X Share Modal -->
+    <div id="tweet-modal" class="modal-overlay hidden" aria-hidden="true" role="dialog" aria-labelledby="modal-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-title"><i class="fa-brands fa-x-twitter"></i> Prepare Your Tweet</h3>
+                <button class="close-modal-btn" id="close-modal" aria-label="Close dialog">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-instructions">Customize your text before sharing on X (Twitter):</p>
+                <div class="textarea-wrapper">
+                    <textarea id="tweet-textarea" rows="5" maxlength="280" placeholder="What would you like to tweet?"></textarea>
+                    <div class="char-counter">
+                        <span id="char-count">0</span>/280
+                    </div>
+                </div>
+                <div class="tweet-preview-card">
+                    <div class="preview-header">
+                        <div class="avatar-placeholder">BQ</div>
+                        <div class="preview-user-info">
+                            <span class="user-display">BigQuery Releases</span>
+                            <span class="user-handle">@GCPReleases</span>
+                        </div>
+                    </div>
+                    <div class="preview-text" id="tweet-preview-text">
+                        <!-- Mirror of textarea -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-tweet-btn">Cancel</button>
+                <button class="btn btn-tweet" id="publish-tweet-btn">
+                    <i class="fa-brands fa-x-twitter"></i> Post to X
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toasts Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
